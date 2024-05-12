@@ -1,0 +1,10 @@
+<component name="ArtifactManager">
+  <artifact type="javafx" name="ProgettoIng2023">
+    <output-path>$PROJECT_DIR$/out/artifacts/ProgettoIng2023</output-path>
+    <root id="root">
+      <element id="archive" name="ProgettoIng2023.jar">
+        <element id="module-output" name="ProgettoIng2023" />
+      </element>
+    </root>
+  </artifact>
+</component>

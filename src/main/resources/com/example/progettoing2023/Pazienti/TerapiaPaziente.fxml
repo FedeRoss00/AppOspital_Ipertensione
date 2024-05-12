@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="800.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.progettoing2023.Controller.TerapiaPazienteController">
+   <children>
+      <AnchorPane fx:id="RightPane" prefHeight="684.0" prefWidth="450.0" style="-fx-background-color: #87CEFA;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="116.0">
+         <effect>
+            <InnerShadow />
+         </effect>
+         <children>
+            <Label layoutX="203.0" layoutY="23.0" text="Terapia">
+               <font>
+                  <Font name="Calibri Bold Italic" size="14.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="55.0" fitWidth="55.0" layoutX="148.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Medici/Terapia.png" />
+               </image>
+            </ImageView>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DARKTURQUOISE" height="500.0" layoutX="15.0" layoutY="71.0" stroke="BLACK" strokeType="INSIDE" width="421.0" />
+            <Label fx:id="nomeMedicoLabel" alignment="TOP_CENTER" layoutX="17.0" layoutY="86.0" prefHeight="19.0" prefWidth="421.0" text="Nominativo Medico" underline="true">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label fx:id="dataInizioLabel" layoutX="150.0" layoutY="132.0" text="Inizio Date" AnchorPane.rightAnchor="249.0">
+               <font>
+                  <Font size="11.0" />
+               </font></Label>
+            <Label fx:id="dataFineLabel" layoutX="272.0" layoutY="132.0" prefHeight="16.0" prefWidth="62.0" text="Fine Date" AnchorPane.rightAnchor="117.0">
+               <font>
+                  <Font size="11.0" />
+               </font></Label>
+            <Label layoutX="164.0" layoutY="177.0" text="Farmaci da Assumere">
+               <font>
+                  <Font name="System Bold Italic" size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="descrizioneLabel" alignment="TOP_CENTER" layoutX="23.0" layoutY="209.0" prefHeight="352.0" prefWidth="407.0" textAlignment="CENTER" wrapText="true" AnchorPane.leftAnchor="23.0" AnchorPane.rightAnchor="21.0">
+               <font>
+                  <Font size="11.0" />
+               </font></Label>
+            <Button fx:id="NewTerapia" layoutX="134.0" layoutY="616.0" mnemonicParsing="false" onAction="#segnalaTerapia" style="-fx-background-color: #FFD700; -fx-background-radius: 20;" text="Notifica Terapia Supplementare">
+               <effect>
+                  <InnerShadow blurType="ONE_PASS_BOX" />
+               </effect>
+            </Button>
+            <Label layoutX="104.0" layoutY="130.0" text="Inizio:" AnchorPane.rightAnchor="312.6">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <Label layoutX="235.0" layoutY="131.0" prefHeight="17.0" prefWidth="28.0" text="Fine:" AnchorPane.leftAnchor="239.0" AnchorPane.rightAnchor="184.0">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="TopPane" prefHeight="116.0" prefWidth="450.0" style="-fx-background-color: #00CED1;" AnchorPane.bottomAnchor="684.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Label layoutX="167.0" layoutY="65.0" prefHeight="25.0" prefWidth="118.0" text="Ospedale Pazienti Ipertesi" textAlignment="CENTER" textFill="RED" AnchorPane.bottomAnchor="26.0" AnchorPane.leftAnchor="166.0" AnchorPane.rightAnchor="166.0" AnchorPane.topAnchor="65.0">
+               <font>
+                  <Font name="Bodoni MT Condensed" size="16.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="81.0" fitWidth="89.0" layoutX="181.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="181.0" AnchorPane.rightAnchor="181.0">
+               <image>
+                  <Image url="@logo_ospedale.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="50.0" fitWidth="78.0" layoutX="346.0" layoutY="44.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="24.940093994140625" AnchorPane.leftAnchor="346.0" AnchorPane.rightAnchor="27.0" AnchorPane.topAnchor="44.0">
+               <image>
+                  <Image url="@avatar_paziente.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="logOutButton" defaultButton="true" graphicTextGap="10.0" layoutX="366.0" layoutY="87.0" mnemonicParsing="false" onAction="#logOut" prefHeight="25.0" prefWidth="38.0" style="-fx-background-radius: 20;" text="LogOut">
+               <font>
+                  <Font name="System Bold" size="8.0" />
+               </font>
+            </Button>
+            <ImageView fx:id="menu" fitHeight="48.0" fitWidth="25.0" layoutX="25.0" layoutY="78.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@burger%20menu.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="24.0" layoutY="103.0" text="MENU">
+               <font>
+                  <Font name="System Bold" size="9.0" />
+               </font>
+            </Label>
+            <Label fx:id="emailLabel" layoutX="340.0" prefHeight="41.0" prefWidth="89.0" text="Label" textAlignment="CENTER" wrapText="true" AnchorPane.bottomAnchor="75.0" AnchorPane.leftAnchor="340.0" AnchorPane.rightAnchor="22.0" AnchorPane.topAnchor="0.0">
+               <font>
+                  <Font name="System Bold" size="11.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="layerPane" prefHeight="800.0" prefWidth="450.0" style="-fx-background-color: #000000;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <AnchorPane fx:id="LeftPane1" layoutY="116.0" prefHeight="684.0" prefWidth="153.0" style="-fx-background-color: #008B8B;">
+               <children>
+                  <Button layoutY="14.0" mnemonicParsing="false" style="-fx-background-color: #B0C4DE;" text="    Rilevazione" AnchorPane.bottomAnchor="615.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="14.0">
+                     <font>
+                        <Font name="Calibri Bold Italic" size="14.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="buttonTerapia" layoutY="79.0" mnemonicParsing="false" onAction="#openTerapia" style="-fx-background-color: #B0C4DE;" text="Terapia" AnchorPane.bottomAnchor="550.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="79.0">
+                     <font>
+                        <Font name="Calibri Bold Italic" size="14.0" />
+                     </font>
+                  </Button>
+                  <ImageView fitHeight="39.0" fitWidth="28.0" layoutX="13.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Terapia.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="34.0" fitWidth="28.0" layoutX="11.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@Rilevazione.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <effect>
+                  <InnerShadow />
+               </effect>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="leftPane" prefHeight="684.0" prefWidth="153.0" style="-fx-background-color: #008B8B;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="297.0" AnchorPane.topAnchor="117.0">
+         <children>
+            <Button fx:id="buttonRilevazioni" layoutY="14.0" mnemonicParsing="false" onAction="#openRilevazioni" style="-fx-background-color: #B0C4DE;" text="    Rilevazioni" AnchorPane.bottomAnchor="615.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="14.0">
+               <font>
+                  <Font name="Calibri Bold Italic" size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="buttonTerapia" layoutY="79.0" mnemonicParsing="false" onAction="#openTerapia" style="-fx-background-color: #B0C4DE;" text="Terapie" AnchorPane.bottomAnchor="550.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="79.0">
+               <font>
+                  <Font name="Calibri Bold Italic" size="14.0" />
+               </font>
+            </Button>
+            <ImageView fitHeight="39.0" fitWidth="28.0" layoutX="13.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Terapia.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="34.0" fitWidth="28.0" layoutX="11.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Rilevazione.png" />
+               </image>
+            </ImageView>
+         </children>
+         <effect>
+            <InnerShadow />
+         </effect>
+      </AnchorPane>
+   </children>
+</AnchorPane>

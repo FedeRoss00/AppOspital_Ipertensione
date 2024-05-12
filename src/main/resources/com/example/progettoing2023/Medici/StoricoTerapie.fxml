@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="587.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.progettoing2023.Controller.StoricoTerapieController">
+    <children>
+        <AnchorPane fx:id="RightPane" prefHeight="450.0" prefWidth="800.0" style="-fx-background-color: #87CEFA;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <effect>
+                <InnerShadow />
+            </effect>
+            <children>
+                <TableView fx:id="tableTerapia" layoutX="55.0" layoutY="48.0" prefHeight="380.0" prefWidth="1060.0" style="-fx-background-color: #fffff0;" AnchorPane.bottomAnchor="159.0" AnchorPane.leftAnchor="55.0" AnchorPane.rightAnchor="55.0">
+                    <columns>
+                        <TableColumn fx:id="dataInizio" prefWidth="114.0" text="Data Inizio" />
+                        <TableColumn fx:id="dataFine" prefWidth="114.0" text="Data Fine" />
+                        <TableColumn fx:id="farmaci" prefWidth="394.0" text="Farmaci" />
+                        <TableColumn fx:id="quantita" prefWidth="99.0" text="Quantita'" />
+                        <TableColumn fx:id="indicazioni" prefWidth="336.0" text="Indicazioni " />
+                    </columns>
+                    <effect>
+                        <InnerShadow />
+                    </effect>
+                </TableView>
+                <Label layoutX="550.0" layoutY="14.0" text="Storico Terapie" AnchorPane.leftAnchor="550.0" AnchorPane.rightAnchor="550.0">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <Label layoutX="563.0" layoutY="458.0" text="Terapie Extra" textAlignment="CENTER">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+                <TableView fx:id="tableTerapiaSupp" layoutX="302.0" layoutY="475.0" prefHeight="96.0" prefWidth="598.0" style="-fx-background-color: #fffff0;">
+                    <columns>
+                        <TableColumn fx:id="dataInizioSupp" prefWidth="99.0" text="Data Inizio" />
+                        <TableColumn fx:id="dataFineSupp" prefWidth="108.0" text="Data Fine" />
+                        <TableColumn fx:id="farmaciSupp" prefWidth="207.0" text="terapia/patologia" />
+                        <TableColumn fx:id="indicazioniSupp" prefWidth="182.19998168945312" text="sintomi" />
+                    </columns>
+                    <effect>
+                        <InnerShadow />
+                    </effect>
+                </TableView>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

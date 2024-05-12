@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="800.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.progettoing2023.Controller.MediciViewController">
+   <children>
+      <AnchorPane fx:id="TopPane" layoutX="10.0" layoutY="10.0" prefHeight="116.0" prefWidth="450.0" style="-fx-background-color: #00CED1;" AnchorPane.bottomAnchor="684.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Label layoutX="148.0" layoutY="65.0" prefHeight="27.0" prefWidth="155.0" text="Ospedale Medici per l'Ipertesione" textAlignment="CENTER" textFill="RED" AnchorPane.bottomAnchor="26.0" AnchorPane.leftAnchor="148.0" AnchorPane.rightAnchor="148.0" AnchorPane.topAnchor="65.0">
+               <font>
+                  <Font name="Bodoni MT Condensed" size="16.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="81.0" fitWidth="89.0" layoutX="181.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="181.0" AnchorPane.rightAnchor="181.0">
+               <image>
+                  <Image url="@../Pazienti/logo_ospedale.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="55.0" fitWidth="55.0" layoutX="357.0" layoutY="42.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="19.0" AnchorPane.leftAnchor="357.0" AnchorPane.rightAnchor="39.0" AnchorPane.topAnchor="42.0">
+               <image>
+                  <Image url="@avatar%20medico.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="logOutButton" defaultButton="true" graphicTextGap="10.0" layoutX="365.0" layoutY="89.0" mnemonicParsing="false" onAction="#logOut" prefHeight="25.0" prefWidth="38.0" style="-fx-background-radius: 20;" text="LogOut">
+               <font>
+                  <Font name="System Bold" size="8.0" />
+               </font>
+            </Button>
+            <ImageView fx:id="menu" fitHeight="48.0" fitWidth="25.0" layoutX="25.0" layoutY="78.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Pazienti/burger%20menu.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="24.0" layoutY="103.0" text="MENU">
+               <font>
+                  <Font name="System Bold" size="9.0" />
+               </font>
+            </Label>
+            <Label fx:id="emailLabel" layoutX="340.0" prefHeight="41.0" prefWidth="89.0" text="Label" textAlignment="CENTER" wrapText="true" AnchorPane.bottomAnchor="75.0" AnchorPane.leftAnchor="340.0" AnchorPane.rightAnchor="22.0" AnchorPane.topAnchor="0.0">
+               <font>
+                  <Font name="System Bold" size="11.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="RightPane" layoutX="10.0" layoutY="127.0" prefHeight="684.0" prefWidth="450.0" style="-fx-background-color: #87CEFA;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="116.0">
+         <effect>
+            <InnerShadow />
+         </effect>
+         <children>
+            <ComboBox fx:id="choicePazienti" layoutX="67.0" layoutY="31.0" onAction="#selectPaziente" prefHeight="38.0" prefWidth="317.0" promptText="Pazienti" style="-fx-background-color: #7FFFD4; -fx-background-radius: 20;" AnchorPane.bottomAnchor="617.0" AnchorPane.leftAnchor="67.0" AnchorPane.rightAnchor="67.0" AnchorPane.topAnchor="31.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect></ComboBox>
+            <TextFlow fx:id="pazientiDaControllareFlow" layoutX="35.0" layoutY="86.0" prefHeight="583.0" prefWidth="379.0" style="-fx-background-color: #fffff0; -fx-background-radius: 20;" AnchorPane.leftAnchor="36.0" AnchorPane.rightAnchor="36.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect></TextFlow>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="leftPane" layoutX="10.0" layoutY="127.0" prefHeight="684.0" prefWidth="153.0" style="-fx-background-color: #008B8B;" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="297.0" AnchorPane.topAnchor="116.0">
+         <children>
+            <Button layoutY="14.0" mnemonicParsing="false" prefHeight="55.0" prefWidth="153.0" style="-fx-background-color: #B0C4DE;" text="Dati Personali" textAlignment="CENTER" AnchorPane.bottomAnchor="615.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="14.0">
+               <font>
+                  <Font name="Calibri Bold Italic" size="14.0" />
+               </font>
+            </Button>
+            <ImageView fitHeight="37.0" fitWidth="38.0" layoutX="6.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="632.257396697998" AnchorPane.leftAnchor="6.0" AnchorPane.rightAnchor="109.0" AnchorPane.topAnchor="30.742603302001953">
+               <image>
+                  <Image url="@../Pazienti/Dati_Personali.png" />
+               </image>
+            </ImageView>
+         </children>
+         <effect>
+            <InnerShadow />
+         </effect>
+      </AnchorPane>
+      <AnchorPane fx:id="layerPane" layoutX="10.0" layoutY="10.0" prefHeight="800.0" prefWidth="450.0" style="-fx-background-color: #000000;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <AnchorPane fx:id="LeftPane1" layoutY="116.0" prefHeight="684.0" prefWidth="153.0" style="-fx-background-color: #008B8B;">
+               <children>
+                  <Button fx:id="HP" layoutY="14.0" mnemonicParsing="false" onAction="#getHomePage" prefHeight="55.0" prefWidth="153.0" style="-fx-background-color: #B0C4DE;" text="Home Page" textAlignment="CENTER" AnchorPane.bottomAnchor="615.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="14.0">
+                     <font>
+                        <Font name="Calibri Bold Italic" size="14.0" />
+                     </font>
+                  </Button>
+                  <ImageView fitHeight="37.0" fitWidth="38.0" layoutX="6.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="632.257396697998" AnchorPane.leftAnchor="6.0" AnchorPane.rightAnchor="109.0" AnchorPane.topAnchor="30.742603302001953">
+                     <image>
+                        <Image url="@../Pazienti/Dati_Personali.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <effect>
+                  <InnerShadow />
+               </effect>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

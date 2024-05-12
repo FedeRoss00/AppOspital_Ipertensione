@@ -1,0 +1,163 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class DbConnection {
+  + DbConnection(): 
+  + openConnection(): void
+  + closeConnection(): void
+}
+class Farmaco {
+  + Farmaco(String): 
+}
+interface FarmacoDao << interface >> {
+   farmaci: List<String>
+}
+class FarmacoDaoImpl {
+  + FarmacoDaoImpl(): 
+   farmaci: List<String>
+}
+class Medico {
+  + Medico(): 
+  - inserisciInfo(): String?
+  - modificaTerapia(): Terapia?
+  - creaTerapia(): Terapia?
+}
+class Paziente {
+  + Paziente(String, String, String, String, String, String, String): 
+  + Paziente(String, String, String, Terapia, String, String, String, String): 
+  - cognome: SimpleStringProperty
+  - email: SimpleStringProperty
+  - fattoriRischio: SimpleStringProperty
+  - nome: SimpleStringProperty
+  - terapia: SimpleObjectProperty<Terapia>
+  + toString(): String
+   nome: String
+   email: String
+   patPregresse: String
+   idProperty: SimpleStringProperty
+   fattoriRischio: String
+   cognome: String
+   terapia: Terapia
+   id: String
+   medicoRif: String
+   ultPatologie: String
+}
+interface PazienteDao << interface >> {
+  + inserisciDatiPaziente(String, String, String, String, String): void
+  + getDatiPaziente(String): String
+  + getPazienteFromUsername(String): Paziente
+  + getPazienteFromId(String): Paziente
+   allPazientiId: List<String>
+}
+class PazienteDaoImpl {
+  + PazienteDaoImpl(): 
+  + getPazienteFromId(String): Paziente
+  + getPazienteFromUsername(String): Paziente
+  + getDatiPaziente(String): String
+  + inserisciDatiPaziente(String, String, String, String, String): void
+   allPazientiId: List<String>
+}
+class Rilevazione {
+  + Rilevazione(Integer, Integer, String, String, Paziente, String, String): 
+  - giorno: SimpleStringProperty
+  - sintomi: SimpleStringProperty
+  - paziente: SimpleObjectProperty<Paziente>
+  - quantita: SimpleStringProperty
+   quantita: String
+   giorno: SimpleStringProperty
+   sist: Integer
+   farmaci: String
+   sintomi: String
+   id: SimpleStringProperty
+   diast: Integer
+   paziente: Paziente
+}
+interface RilevazioneDao << interface >> {
+  + createRilevazione(String, Integer, Integer, String, String, String, String, String): void
+  + getAllRilevazioni(String): List<Rilevazione>
+  + checkRilevazioneFromData(String): boolean
+  + deleteRilevazione(String): void
+}
+class RilevazioneDaoImpl {
+  + RilevazioneDaoImpl(): 
+  + getAllRilevazioni(String): List<Rilevazione>
+  + createRilevazione(String, Integer, Integer, String, String, String, String, String): void
+  + deleteRilevazione(String): void
+  + checkRilevazioneFromData(String): boolean
+}
+class Terapia {
+  + Terapia(String, String, String, String, String, String): 
+  - dataInizio: SimpleStringProperty
+  - assunzioniGiornaliere: SimpleStringProperty
+  - quantita: SimpleStringProperty
+  - indicazioni: SimpleStringProperty
+  - nomeFarmaci: SimpleStringProperty
+  - dataFine: SimpleStringProperty
+   quantita: String
+   farmaciProperty: SimpleStringProperty
+   dataFine: String
+   dataInizioProperty: SimpleStringProperty
+   assunzioniProperty: SimpleStringProperty
+   indicazioni: String
+   dataFineProperty: SimpleStringProperty
+   quantitaProperty: SimpleStringProperty
+   assunzioniGiornaliere: String
+   indicazioniProperty: SimpleStringProperty
+   nomeFarmaci: String
+   dataInizio: String
+}
+interface TerapiaDao << interface >> {
+  + deleteTerapia(String): void
+  + getAllTerapie(String): List<Terapia>
+  + createTerapia(String, String, String, String, String, Integer, String, String): void
+  + modificaTerapia(Terapia): void
+}
+class TerapiaDaoImpl {
+  + TerapiaDaoImpl(): 
+  + modificaTerapia(Terapia): void
+  + createTerapia(String, String, String, String, String, Integer, String, String): void
+  + deleteTerapia(String): void
+  + getAllTerapie(String): List<Terapia>
+}
+class User {
+  + User(String, String, boolean): 
+  - type: boolean
+  - password: String
+  - email: String
+   email: String
+   password: String
+   type: boolean
+}
+interface UserDao << interface >> {
+  + getUser(String): User
+}
+class UserDaoImpl {
+  + UserDaoImpl(): 
+  + getUser(String): User
+}
+
+FarmacoDaoImpl      -[#595959,dashed]->  DbConnection       : "«create»"
+FarmacoDaoImpl     "1" *-[#595959,plain]-> "farmacoConnection\n1" DbConnection       
+FarmacoDaoImpl      -[#008200,dashed]-^  FarmacoDao         
+PazienteDaoImpl    "1" *-[#595959,plain]-> "patientConnection\n1" DbConnection       
+PazienteDaoImpl     -[#595959,dashed]->  DbConnection       : "«create»"
+PazienteDaoImpl     -[#595959,dashed]->  Paziente           : "«create»"
+PazienteDaoImpl     -[#008200,dashed]-^  PazienteDao        
+PazienteDaoImpl     -[#595959,dashed]->  Terapia            : "«create»"
+RilevazioneDaoImpl  -[#595959,dashed]->  DbConnection       : "«create»"
+RilevazioneDaoImpl "1" *-[#595959,plain]-> "rlConnection\n1" DbConnection       
+RilevazioneDaoImpl  -[#595959,dashed]->  Paziente           : "«create»"
+RilevazioneDaoImpl  -[#595959,dashed]->  Rilevazione        : "«create»"
+RilevazioneDaoImpl  -[#008200,dashed]-^  RilevazioneDao     
+TerapiaDaoImpl      -[#595959,dashed]->  DbConnection       : "«create»"
+TerapiaDaoImpl     "1" *-[#595959,plain]-> "trConnection\n1" DbConnection       
+TerapiaDaoImpl      -[#595959,dashed]->  Terapia            : "«create»"
+TerapiaDaoImpl      -[#008200,dashed]-^  TerapiaDao         
+UserDaoImpl         -[#595959,dashed]->  DbConnection       : "«create»"
+UserDaoImpl        "1" *-[#595959,plain]-> "userConnection\n1" DbConnection       
+UserDaoImpl         -[#595959,dashed]->  User               : "«create»"
+UserDaoImpl         -[#008200,dashed]-^  UserDao            
+@enduml

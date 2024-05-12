@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="800.0" prefWidth="450.0" xmlns="http://javafx.com/javafx/11.0.14-internal" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.progettoing2023.Controller.ModTerController">
+   <children>
+      <AnchorPane fx:id="RightPane" prefHeight="684.0" prefWidth="450.0" style="-fx-background-color: #87CEFA;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="116.0">
+         <effect>
+            <InnerShadow />
+         </effect>
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="IVORY" height="600.0" layoutX="126.0" layoutY="61.0" stroke="BLACK" strokeType="INSIDE" width="421.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="70.0">
+               <effect>
+                  <InnerShadow />
+               </effect>
+            </Rectangle>
+            <ImageView fitHeight="55.0" fitWidth="55.0" layoutX="122.0" layoutY="8.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="619.0" AnchorPane.leftAnchor="133.0" AnchorPane.rightAnchor="261.0" AnchorPane.topAnchor="8.0">
+               <image>
+                  <Image url="@Terapia.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="188.0" layoutY="27.0" text="Terapia" AnchorPane.bottomAnchor="635.0" AnchorPane.leftAnchor="190.0" AnchorPane.rightAnchor="190.0" AnchorPane.topAnchor="24.0">
+               <font>
+                  <Font name="Calibri Bold Italic" size="14.0" />
+               </font>
+            </Label>
+            <Button fx:id="buttonSalvaTerapia" layoutX="263.0" layoutY="24.0" mnemonicParsing="false" onAction="#addNewTerapia" style="-fx-background-radius: 20;" text="Salva" />
+            <Label layoutX="24.0" layoutY="70.0" prefHeight="71.0" prefWidth="409.0" text="Si prega di compilare tutti i campi necessari per assegnare una nuova Terapia al Paziente. Il sistema si occuperá di salvre i dati e fornirli al Paziente. ATTENZIONE ad inserire data di inizio e di fine Terapia (dove la data di inizio dovrá essere antecedente a quella di fine)." textAlignment="CENTER" wrapText="true" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="70.0">
+               <font>
+                  <Font name="System Bold" size="10.0" />
+               </font>
+            </Label>
+            <Label layoutX="71.0" layoutY="172.0" prefHeight="17.0" prefWidth="34.0" text="Inizio:">
+               <font>
+                  <Font name="System Bold" size="11.0" />
+               </font>
+            </Label>
+            <Label layoutX="250.0" layoutY="172.0" prefHeight="17.0" prefWidth="27.0" text="Fine:">
+               <font>
+                  <Font name="System Bold" size="11.0" />
+               </font>
+            </Label>
+            <DatePicker fx:id="dataFine" layoutX="277.0" layoutY="168.0" prefHeight="25.0" prefWidth="104.0" AnchorPane.bottomAnchor="491.0" AnchorPane.rightAnchor="72.0" AnchorPane.topAnchor="168.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </DatePicker>
+            <Label layoutX="24.0" layoutY="246.0" prefHeight="17.0" prefWidth="127.0" text="Farmaci da Assumere">
+               <font>
+                  <Font name="System Bold" size="11.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="choiceFarmaco1" layoutX="24.0" layoutY="275.0" onAction="#Select1" prefWidth="150.0" promptText="Add Drug" style="-fx-background-color: #F4A460; -fx-background-radius: 20;" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="279.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ComboBox>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="136.0" layoutY="276.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Cross_image.png" />
+               </image>
+            </ImageView>
+            <TextField fx:id="Qua1" layoutX="190.0" layoutY="275.0" onKeyTyped="#CheckQua1" prefHeight="25.0" prefWidth="61.0" promptText="Quantitá" style="-fx-background-radius: 20;" AnchorPane.bottomAnchor="384.0" AnchorPane.leftAnchor="202.0" AnchorPane.rightAnchor="190.0" AnchorPane.topAnchor="275.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </TextField>
+            <ChoiceBox fx:id="hour1" layoutX="277.0" layoutY="275.0" prefWidth="150.0" style="-fx-background-color: #7FFFD4; -fx-background-radius: 20;" AnchorPane.bottomAnchor="384.0" AnchorPane.leftAnchor="277.0" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="275.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ChoiceBox>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="388.0" layoutY="276.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@clock.png" />
+               </image>
+            </ImageView>
+            <ChoiceBox fx:id="hour2" layoutX="280.0" layoutY="308.0" prefWidth="150.0" style="-fx-background-color: #7FFFD4; -fx-background-radius: 20;" AnchorPane.bottomAnchor="351.0" AnchorPane.leftAnchor="277.0" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="308.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ChoiceBox>
+            <TextField fx:id="Qua2" layoutX="202.0" layoutY="308.0" onKeyTyped="#CheckQua2" prefHeight="25.0" prefWidth="61.0" promptText="Quantitá" style="-fx-background-radius: 20;" AnchorPane.bottomAnchor="351.0" AnchorPane.leftAnchor="202.0" AnchorPane.rightAnchor="190.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </TextField>
+            <ComboBox fx:id="choiceFarmaco2" layoutX="24.0" layoutY="308.0" onAction="#Select2" prefWidth="150.0" style="-fx-background-color: #F4A460; -fx-background-radius: 20;" AnchorPane.bottomAnchor="351.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="279.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ComboBox>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="136.0" layoutY="309.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Cross_image.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="388.0" layoutY="309.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@clock.png" />
+               </image>
+            </ImageView>
+            <ChoiceBox fx:id="hour3" layoutX="277.0" layoutY="342.0" prefWidth="150.0" style="-fx-background-color: #7FFFD4; -fx-background-radius: 20;" AnchorPane.bottomAnchor="318.0" AnchorPane.leftAnchor="277.0" AnchorPane.rightAnchor="26.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ChoiceBox>
+            <TextField fx:id="Qua3" layoutX="202.0" layoutY="342.0" onKeyTyped="#CheckQua3" prefHeight="25.0" prefWidth="61.0" promptText="Quantitá" style="-fx-background-radius: 20;" AnchorPane.bottomAnchor="318.0" AnchorPane.leftAnchor="202.0" AnchorPane.rightAnchor="190.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </TextField>
+            <ComboBox fx:id="choiceFarmaco3" layoutX="24.0" layoutY="342.0" onAction="#Select3" prefWidth="150.0" style="-fx-background-color: #F4A460; -fx-background-radius: 20;" AnchorPane.bottomAnchor="318.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="279.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ComboBox>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="136.0" layoutY="343.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Cross_image.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="388.0" layoutY="343.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@clock.png" />
+               </image>
+            </ImageView>
+            <ChoiceBox fx:id="hour4" layoutX="280.0" layoutY="376.0" prefWidth="150.0" style="-fx-background-color: #7FFFD4; -fx-background-radius: 20;" AnchorPane.bottomAnchor="285.0" AnchorPane.leftAnchor="277.0" AnchorPane.rightAnchor="26.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ChoiceBox>
+            <TextField fx:id="Qua4" layoutX="193.0" layoutY="376.0" onKeyTyped="#CheckQua4" prefHeight="25.0" prefWidth="61.0" promptText="Quantitá" style="-fx-background-radius: 20;" AnchorPane.bottomAnchor="285.0" AnchorPane.leftAnchor="202.0" AnchorPane.rightAnchor="190.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </TextField>
+            <ComboBox fx:id="choiceFarmaco4" layoutX="27.0" layoutY="376.0" onAction="#Select4" prefWidth="150.0" style="-fx-background-color: #F4A460; -fx-background-radius: 20;" AnchorPane.bottomAnchor="285.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="279.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ComboBox>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="136.0" layoutY="377.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Cross_image.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="388.0" layoutY="377.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@clock.png" />
+               </image>
+            </ImageView>
+            <ChoiceBox fx:id="hour5" layoutX="280.0" layoutY="411.0" prefWidth="150.0" style="-fx-background-color: #7FFFD4; -fx-background-radius: 20;" AnchorPane.bottomAnchor="252.0" AnchorPane.leftAnchor="277.0" AnchorPane.rightAnchor="26.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ChoiceBox>
+            <TextField fx:id="Qua5" layoutX="193.0" layoutY="411.0" onKeyTyped="#CheckQua5" prefHeight="25.0" prefWidth="61.0" promptText="Quantitá" style="-fx-background-radius: 20;" AnchorPane.bottomAnchor="252.0" AnchorPane.leftAnchor="202.0" AnchorPane.rightAnchor="190.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </TextField>
+            <ComboBox fx:id="choiceFarmaco5" layoutX="27.0" layoutY="411.0" onAction="#Select5" prefWidth="150.0" style="-fx-background-color: #F4A460; -fx-background-radius: 20;" AnchorPane.bottomAnchor="252.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="279.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ComboBox>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="136.0" layoutY="408.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Cross_image.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="388.0" layoutY="408.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@clock.png" />
+               </image>
+            </ImageView>
+            <ComboBox fx:id="choiceFarmaco6" layoutX="27.0" layoutY="449.0" onAction="#Select6" prefWidth="150.0" style="-fx-background-color: #F4A460; -fx-background-radius: 20;" AnchorPane.bottomAnchor="219.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="279.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ComboBox>
+            <TextField fx:id="Qua6" layoutX="193.0" layoutY="449.0" onKeyTyped="#CheckQua6" prefHeight="25.0" prefWidth="61.0" promptText="Quantitá" style="-fx-background-radius: 20;" AnchorPane.bottomAnchor="219.0" AnchorPane.leftAnchor="202.0" AnchorPane.rightAnchor="190.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </TextField>
+            <ChoiceBox fx:id="hour6" layoutX="280.0" layoutY="449.0" prefWidth="150.0" style="-fx-background-color: #7FFFD4; -fx-background-radius: 20;" AnchorPane.bottomAnchor="219.0" AnchorPane.leftAnchor="277.0" AnchorPane.rightAnchor="26.0">
+               <effect>
+                  <InnerShadow blurType="TWO_PASS_BOX" />
+               </effect>
+            </ChoiceBox>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="388.0" layoutY="441.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@clock.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="23.0" fitWidth="23.0" layoutX="136.0" layoutY="441.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Cross_image.png" />
+               </image>
+            </ImageView>
+            <AnchorPane fx:id="anchorFarmaco6" layoutX="198.0" layoutY="437.0" prefHeight="31.0" prefWidth="235.0" style="-fx-background-color: #fffff0;" />
+            <AnchorPane fx:id="anchorFarmaco5" layoutX="198.0" layoutY="404.0" prefHeight="31.0" prefWidth="235.0" style="-fx-background-color: #fffff0;" />
+            <AnchorPane fx:id="anchorFarmaco4" layoutX="198.0" layoutY="371.0" prefHeight="31.0" prefWidth="235.0" style="-fx-background-color: #fffff0;" />
+            <AnchorPane fx:id="anchorFarmaco3" layoutX="198.0" layoutY="338.0" prefHeight="31.0" prefWidth="235.0" style="-fx-background-color: #fffff0;" />
+            <AnchorPane fx:id="anchorFarmaco2" layoutX="198.0" layoutY="305.0" prefHeight="31.0" prefWidth="235.0" style="-fx-background-color: #fffff0;" />
+            <AnchorPane fx:id="anchorFarmaco1" layoutX="198.0" layoutY="272.0" prefHeight="31.0" prefWidth="235.0" style="-fx-background-color: #fffff0;" />
+            <Label fx:id="dataInizio" layoutX="109.0" layoutY="172.0" prefHeight="17.0" prefWidth="90.0" text="Label">
+               <font>
+                  <Font name="System Bold" size="10.0" />
+               </font>
+            </Label>
+            <Button fx:id="annullaButton" layoutX="316.0" layoutY="24.0" mnemonicParsing="false" onAction="#returnWindow" style="-fx-background-radius: 20;" text="Annulla" />
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="TopPane" prefHeight="116.0" prefWidth="450.0" style="-fx-background-color: #00CED1;" AnchorPane.bottomAnchor="684.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Label layoutX="148.0" layoutY="65.0" prefHeight="27.0" prefWidth="155.0" text="Ospedale Medici per l'Ipertesione" textAlignment="CENTER" textFill="RED" AnchorPane.bottomAnchor="26.0" AnchorPane.leftAnchor="148.0" AnchorPane.rightAnchor="148.0" AnchorPane.topAnchor="65.0">
+               <font>
+                  <Font name="Bodoni MT Condensed" size="16.0" />
+               </font>
+            </Label>
+            <ImageView fitHeight="81.0" fitWidth="89.0" layoutX="181.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="181.0" AnchorPane.rightAnchor="181.0">
+               <image>
+                  <Image url="@../Pazienti/logo_ospedale.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="55.0" fitWidth="55.0" layoutX="358.0" layoutY="44.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="17.0" AnchorPane.leftAnchor="358.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="44.0">
+               <image>
+                  <Image url="@avatar%20medico.png" />
+               </image>
+            </ImageView>
+            <Label fx:id="emailLabel" layoutX="340.0" prefHeight="41.0" prefWidth="89.0" text="Label" textAlignment="CENTER" wrapText="true" AnchorPane.bottomAnchor="75.0" AnchorPane.leftAnchor="340.0" AnchorPane.rightAnchor="22.0" AnchorPane.topAnchor="0.0">
+               <font>
+                  <Font name="System Bold" size="11.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

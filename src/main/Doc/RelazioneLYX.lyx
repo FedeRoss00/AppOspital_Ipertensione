@@ -1,0 +1,1979 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Relazione Progetto Ingenieria dei Software 2023
+\end_layout
+
+\begin_layout Author
+Rossato Federico (VR443698), Tosi Riccardo (VR443714)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Introduzione
+\end_layout
+
+\begin_layout Standard
+L’obiettivo dell’elaborato è lo sviluppo di un software per la gestione
+ di pazienti ipertesi, e dell’organizzazione dei medici a loro associati.
+ Entrambi hano un software con il quale possono comunicare e scambiarsi
+ informazioni, in particolar modo mandarsi terapie, rilevazioni e comunicazioni
+ importanti.
+ In questa relazione ci proponiamo di raccogliere la documentazione per
+ la gestione del progetto, con spiegazioni dettagliate e le nostre scelte
+ progettuali per esso.
+ 
+\end_layout
+
+\begin_layout Section
+Prerequisiti Generali
+\end_layout
+
+\begin_layout Standard
+Di seguito viene riportata la consegna dell’elaborato.
+\end_layout
+
+\begin_layout Standard
+“Si vuole progettare un sistema di telemedicina di un servizio clinico per
+ la gestione di pazienti ipertesi.
+ L'ipertensione arteriosa è la principale causa di morte e disabilità a
+ livello globale e un importante fattore di rischio curabile per le malattie
+ cardiovascolari, cerebrovascolari e renali croniche.
+ La tecnologia digitale si sta espandendo rapidamente nella medicina clinica
+ e ha il potenziale per migliorare la qualità delle cure e l'efficacia del
+ trattamento farmacologico, rendendo gli interventi medici tempestivi e
+ più adatti alle esigenze dei pazienti ipertesi e aumentando l'aderenza
+ al trattamento.
+ Pertanto, l'applicazione sistematica delle tecnologie digitali potrebbe
+ migliorare la diagnosi, la consapevolezza e il controllo dell'ipertensione
+ e la salute cardiovascolare a livello di popolazione.
+ Il sistema deve permettere l’interazione di due attori principali, il medico
+ specialista e il paziente.
+ Il paziente, dopo essersi autenticato, potrà memorizzare le rilevazioni
+ giornaliere di pressione arteriosa (due valori, pressione sistolica (SBP)
+ e pressione diastolica (DBP), ad esempio 120/80), eventuali sintomi (spossatezz
+a, nausea, mal di testa, e così via), e le assunzioni di farmaci antipertensivi
+ come da prescrizione dello specialista (giorno, ora, farmaco e quantità
+ assunta).
+ Eventuali sintomi, patologie e/o terapie concomitanti vanno opportunamente
+ segnalati da parte del paziente, con l’indicazione del sintomo, della terapia
+ e/o della patologia e del periodo associato.
+ Il medico specialista deve poter specificare le terapie antipertensive
+ che i pazienti devono seguire.
+ Per ogni terapia il medico specifica il farmaco, il numero di assunzioni
+ giornaliere, la quantità di farmaco per ogni assunzione, ed eventuali indicazio
+ni (ad es., dopo i pasti, lontano dai pasti, e così via).
+ Il medico potrà vedere i dati dei pazienti, anche in forma sintetica (ad
+ es., andamento delle pressioni settimana per settimana o mese per mese).
+ Il medico potrà aggiungere o modificare le terapie a seconda dell’evoluzione
+ dello stato del paziente.
+ Il medico può, inoltre, aggiornare una breve sezione di informazioni sul
+ paziente, contenente fattori di rischio (fumatore, ex-fumatore, problemi
+ di dipendenza da alcol, o da stupefacenti, rischio di obesità), pregresse
+ patologie, comorbidità presenti, e così via.
+ Il sistema deve verificare che le assunzioni di farmaci da parte dei pazienti
+ siano coerenti con le terapie prescritte.
+ Il sistema deve invitare il paziente a completare gli inserimenti relativi
+ alle assunzioni di farmaci, in modo da poter gestire sia alert verso il
+ paziente, nel caso si dimenticasse di assumere i farmaci, sia verso il
+ medico, nel caso il paziente non segua per più di 3 giorni consecutivi
+ le prescrizioni.
+ Il sistema, inoltre, segnala ai medici tutti i pazienti che registrano
+ pressioni oltre soglie predefinite (si veda https://siia.it/per-il-pubblico/iper
+tensione/ipertensione-arteriosa-cosae/), con diverse modalità a seconda
+ della gravità.
+ I responsabili del servizio inseriscono i dati iniziali di pazienti e medici,
+ necessari per l’autenticazione.
+ Per ogni paziente è specificato un medico di riferimento, al quale il paziente
+ può inviare email per richieste e domande varie.
+ Ogni medico può vedere e aggiornare i dati di ogni paziente.
+ Il sistema provvederà a tenere traccia di quale medico ha effettuato le
+ varie operazioni.” 
+\end_layout
+
+\begin_layout Standard
+Oltre alla consegna per affrontare al meglio l’elaborato ci siamo informati
+ sul web e ci siamo documentati, con testimonianze reali, per capire come
+ strutturare l’interfaccia del sistema, in modo tale da renderla quanto
+ più simile ad una reale visione di un portale per un paziente e per un
+ medico, informandoci anche riguardo i farmaci solitamente prescritti.
+ Infine, sia sul web che nel portale moodle dell’universita’ abbiamo cercato
+ di apprendere al meglio l’uso del linguaggio Java/JavaFX ed SQL, servendoci
+ delle videolezioni, dei pdf e di alcuni manuali.
+\end_layout
+
+\begin_layout Standard
+Per sviluppare il codice del sistema in contemporanea con tutti i componenti
+ del gruppo del progetto, ci siamo serviti di una funzione implementata
+ nel software di IntelliJ IDEA denominata “Code With Me”.
+ Questa ci ha permesso di scrivere l’intero codice su IntelliJ potendo supervisi
+onare e modificare in tempo reale quello che ognuno di noi scriveva.
+ Ciò ci ha permesso di diminuire il più possibile errori di distrazione
+ o battitura, di confrontarci in qualsiasi momento sull’implementazione
+ e lavorare sul codice insieme come un vero team.
+ Infine, per tenere costantemente il progetto aggiornato e condiviso per
+ tutti i componenti del gruppo ci siamo serviti del sito di GitHub nel quale
+ abbiamo caricato il progetto.
+\end_layout
+
+\begin_layout Section
+Casi d'Uso del Sistema
+\end_layout
+
+\begin_layout Standard
+Il sistema fornisce un interfaccia dedicata utilizzabile sia da Medici che
+ da Pazienti.
+ Entrambi hanno a disposizione delle credenziali (basate su email e password),
+ grazie alle quali possono accedere alla propria area riservata.
+ Nel caso il login andasse a buon fine gli autori passano alla propria schermata
+ iniziale, nella quale ognuno puó compiere le proprie azioni.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename use cases.png
+	scale 47
+	rotateOrigin leftTop
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Use Cases Login
+\end_layout
+
+\begin_layout Standard
+La prima schermata del sistema consiste in un interfaccia usata per l'utenticazi
+one di chi sta eseguendo l'accesso, che può essere un medico o un paziente.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Medico o Paziente
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ nessuna
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+l'attore inserisce la prorpia mail di registrazione nel primo campo
+\end_layout
+
+\begin_layout Enumerate
+l'attore inserisce la password per l'utenticazione nel secondo campo
+\end_layout
+
+\begin_layout Enumerate
+l'attore preme il pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Login
+\begin_inset Quotes erd
+\end_inset
+
+ per interfacciarsi con il proprio spazio
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Di seguito vi è la rappresentazione della sequenza di Login:
+\end_layout
+
+\begin_layout Standard
+Il sistema nella pagina di login non compie nessun controllo, finchè non
+ riceve il segnale di login, avviando così il controllo di riconoscimento
+ se sta accedendo un paziente o un medico.
+ Se password e/o email sono errati il sistema semplicemente rileva errore
+ e non esegue nessun login per mancanza di credenziali nel database.
+\end_layout
+
+\begin_layout Standard
+In fondo l'interfaccia mette a disposizione un link, 
+\begin_inset Quotes eld
+\end_inset
+
+Password/Login Dimenticati
+\begin_inset Quotes erd
+\end_inset
+
+, attraverso i quale è possibile accedere alla schermata di recupero delle
+ credenziali.
+ Tale schermata richiederà di inserire l'email di login (dando errore nel
+ caso tale campo non contenga la @) così da fornire alla segreteria ospedaliera
+ un recapito dove mandare il link di reimpostazione della password.
+\end_layout
+
+\begin_layout Subsection
+Use Cases Medici
+\end_layout
+
+\begin_layout Standard
+Dopo essersi autenticato, il medico puó interfacciarsi con la propria Home
+ Page caratterizzata da un menú a tendina che mostra l'elenco dei pazienti
+ a lui assegnati, e un breve resoconto (attraverso una lista e degl'alert)
+ dei pazienti che hanno rilevato delle misure fuori norma, o non stanno
+ seguendo le indicazioni relative alla propria terapia.
+ Di seguito vengono rappresentate le sequenze dei controlli che vengono
+ effettuati sulle rilevazioni dei pazienti:
+\end_layout
+
+\begin_layout Standard
+In questa prima schermata il medico puó prendere in esame uno dei suoi pazienti
+ e selezionarlo per essere poi introdotto nell'interfaccia relativa alla
+ revisione generale.
+\end_layout
+
+\begin_layout Standard
+Nella schermata di revisione del paziente, il medico puó visualizare un
+ grafico con l'andamento delle misurazioni ed impostare un filtro in base
+ a quello che vuole vedere ( una visione settimanale, mensile, annuale o
+ totale); in base al filtro scelto il sistema calcola in automatico la media
+ delle misurazioni per facilitare la visione del medico.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Assegnamento Dati Paziente
+\end_layout
+
+\begin_layout Standard
+Il medico per qualsiasi paziente che puó supervisionare e aggiungere una
+ sezione relativa alle patologie e ai fattori di rischio del paziente.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Medico
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ il medico deve essersi autenticato e aver selezionato un paziente
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+il medico esegue il login
+\end_layout
+
+\begin_layout Enumerate
+il medico clicca sul menú a tendina e seleziona un paziente
+\end_layout
+
+\begin_layout Enumerate
+il medico accede alla revisione
+\end_layout
+
+\begin_layout Enumerate
+in alto il medico puó cliccare su 
+\begin_inset Quotes eld
+\end_inset
+
+Modifica Dati
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+successivamente compariranno delle aree di testo, nelle quali (secondo indicazio
+ni da sistema) il medico puó descrivere fattori di rischio, patologie e
+ patologie pregresse
+\end_layout
+
+\begin_layout Enumerate
+il medico cliccando su 
+\begin_inset Quotes eld
+\end_inset
+
+Salva
+\begin_inset Quotes erd
+\end_inset
+
+ inserisce i dati nel database, memorizzandoli cosí da poterli visualizare
+ anche in futuro
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Il sistema in base ai dati ricevuti non esegue alcun controllo, ma esegue
+ una semplice memorizzazione dei dati, non impedendo l'insermiento di qualsiasi
+ specifica e carattere.
+\end_layout
+
+\begin_layout Subsubsection
+Inserimento Nuova Terapia
+\end_layout
+
+\begin_layout Standard
+Il medico per qualsiasi paziente, se non é ancora attiva nessuna terapia
+ o tutte le terapie hanno raggiunto la loro scadenza, puó inserirne una
+ nuova.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Medico
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ il medico deve essersi autenticato, aver selezionato un paziente e nella
+ data odierna non devono esserci terapie attive
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\bar default
+ 
+\end_layout
+
+\begin_layout Enumerate
+il medico esegue il login
+\end_layout
+
+\begin_layout Enumerate
+il medico clicca sul menú a tendina e seleziona un paziente
+\end_layout
+
+\begin_layout Enumerate
+il medico accede alla revisione
+\end_layout
+
+\begin_layout Enumerate
+in basso a destra il medico puó cliccare su 
+\begin_inset Quotes eld
+\end_inset
+
+Nuova Terapia
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+se il sistema non mostra nessun alert (che si aziona nel momento in cui
+ c'é giá una terapia attiva) il medico accede all'interfaccia per la compilazion
+e del modulo per una nuova terapia
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/nuova_terapia_sequence.jpg
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+L'inserimento della terapia avviene attraverso la compilazione di tutti
+ i campi di un modulo tra cui: data di inzio, data di fine, farmaci da asumere,
+ quanto e quando assumerne.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\series bold
+Compilazione Terapia
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Medico
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ autenticazione, selezione paziente e non vi é nessuna terapia attiva
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+il medico inserisce la data di inzio (che non dovrà essere antecedente alla
+ giornata di inserimento) e di fine terapia (la quale dovrà essere successiva
+ a quella di inizio)
+\end_layout
+
+\begin_layout Enumerate
+il medico seleziona uno a uno i farmaci che il paziente dovrá assumere
+\end_layout
+
+\begin_layout Enumerate
+il sistema ad ogni farmaco selezionato richiederá la quantità e l'orario
+ di assunzione, che il medico dovrá specificare negl'appositi choice box
+ (
+\begin_inset Quotes eld
+\end_inset
+
+nessuna indicazione
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+a digiuno
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+prima di mangiare
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+dopo mangiato
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+prima di colazione
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+dopo colazione
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+prima di pranzo
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+dopo pranzo
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+prima di cena
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+dopo cena
+\begin_inset Quotes erd
+\end_inset
+
+)
+\end_layout
+
+\begin_layout Enumerate
+infine con il pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Salva
+\begin_inset Quotes erd
+\end_inset
+
+ salva, notifica il paziente della nuova terapia e torna alla revisione
+ del paziente
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Il sistema durante l'inserimento dei dati nel modulo compie diverse verifiche
+ e controlli mandando alert per ognuno:
+\end_layout
+
+\begin_layout Itemize
+se viene inserito un carattere alfanumerico negli spazi riservati alle quantità,
+ il sistema evidenzierà di rosso lo spazio di inserimento e, quando riceverà
+ il segnale di salvataggio, manderà un alert di errore (bloccando l'esecuzione
+ e qualsiasi caricamento) avvertendo l'inserimento di un elemento errato
+ e attendendo la correzione del modulo;
+\end_layout
+
+\begin_layout Itemize
+se viene inserita una data di inizio antecedente a quella odierna, alla
+ recezione del segnale di salvataggio, il sistema bloccherà l'esecuzione
+ con un alert attendeno l'inserimento corretto;
+\end_layout
+
+\begin_layout Itemize
+se viene inserita una data di fine antecedente a quella di inzio, alla recezione
+ del segnale di salvataggio, il sistema bloccherà l'esecuzione con un alert
+ attendeno l'inserimento corretto.
+\end_layout
+
+\begin_layout Subsubsection
+Visualizazione Storico Terapie
+\end_layout
+
+\begin_layout Standard
+Il medico per qualsiasi paziente, per il quale nel corso della cura gli
+ ha giá assegnato almeno una terapia, potrá visualizzare una cronologia
+ delle terapie.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Medico
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ autenticazione, selezione paziente e inserimento di almeno una terapia
+ relativa al paziente selezionato
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+il medico esegue il login
+\end_layout
+
+\begin_layout Enumerate
+il medico seleziona un paziente
+\end_layout
+
+\begin_layout Enumerate
+il medico clicca sul pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Terapie
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+il medico visualizza una schermata con una table view che mostra le date
+ delle terapie, i farmaci prescritti per ciascuna, le quantitá corrispondenti
+ per ogni farmaco e infine le assunzioni giornaliere (questo dato é calcolato
+ dal confronto nell'elenco dei farmaci prescritti, se il sistema rileva
+ nella terapia lo stesso farmaco inserito piú volte, con indicazioni diverse,
+ lo conterá come un farmaco da assumere almeno 2 volte al giorno); tutte
+ le terapie sono ordinate dalla piú recente a quella meno
+\end_layout
+
+\begin_layout Enumerate
+infine sotto al primo elenco delle terapie il medico potrá visualizzare
+ un le terapie che il paziente sta, o stava, seguendo oltre a quella per
+ l'ipertensione giá prescritta
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Nell'elenco delle terapie per l'ipertensione prescritte per il paziente,
+ il medico, puó selezionarne una e, premendoci due volte, puó modificarla.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\series bold
+Modifica della Terapia
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Medico
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ autenticazione, selezione paziente, inserimento di almeno una terapia e
+ cliccare due volte su una riga della table view che descrive una terapia
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+dopo aver selezionato la terapia che si vuole modificare, il sistema apre
+ il modulo con la schermata di modifica, la quale ha lo stesso funzionamento
+ del modulo per una nuova terapia
+\end_layout
+
+\begin_layout Enumerate
+il modulo di modifica presenta giá compilata la data d'inizio terapia (che
+ non sará modificabile), il medico si dovrá occupare di modificare la data
+ di fine, i farmaci, le quantitá e le indicazioni
+\end_layout
+
+\begin_layout Enumerate
+con il pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Salva
+\begin_inset Quotes erd
+\end_inset
+
+ il sistema controlla tutti dati (seguendo le stesse regole per la compilazione
+ di una nuova terapia) esegue un UPDATE della terapia con le nuove modifiche
+ e ricarica la pagina dello storico terapie
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/modifica_terapia_sequence.jpg
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Use Cases Pazienti
+\end_layout
+
+\begin_layout Standard
+Dopo essersi autenticato, il paziente potrá interfacciarsi con la propria
+ schermata home caratterizzata da un elenco delle rilevazioni da lui inserite
+ durante la cura per l'ipertensione.
+ In questa prima interfaccia il paziente puó eseguire il logout, inserire/modifi
+care (se selezionata) una rilevazione, infine aprire il menú laterale che
+ presenta due voci: una 
+\begin_inset Quotes eld
+\end_inset
+
+Rilevazioni
+\begin_inset Quotes erd
+\end_inset
+
+, la quale rimanda all'elenco delle rilevazioni inserite (o detta anche
+ home page), e una denominata 
+\begin_inset Quotes eld
+\end_inset
+
+Terapia
+\begin_inset Quotes erd
+\end_inset
+
+ che rimanda a una visione della terapia attiva.
+\end_layout
+
+\begin_layout Subsubsection
+Visualizzazione delle Rilevazioni
+\end_layout
+
+\begin_layout Standard
+Il paziente, subito dopo essersi autenticato attraverso il login (o premendo
+ in qualsiasi istante la voce 
+\begin_inset Quotes eld
+\end_inset
+
+Rilevazione
+\begin_inset Quotes erd
+\end_inset
+
+ nel menù laterale), può visualizzare le proprie rilevazioni, in un elenco
+ nel quale è possibile selezionarne una.
+ Il paziente se seleziona una sola rilevazione compare in basso un pulsante
+ denominato 
+\begin_inset Quotes eld
+\end_inset
+
+Modifica
+\begin_inset Quotes erd
+\end_inset
+
+, con il quale può modificare la rilevazione selezionata.
+ Infine in basso a destra, attraveso il pulsante accanto alla scritta 
+\begin_inset Quotes eld
+\end_inset
+
+Aggiungi Rilevazione
+\begin_inset Quotes erd
+\end_inset
+
+, il paziente può aggiungere una rilevazione all'elenco.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Paziente
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ il paziente deve aver eseguito il login o aver premuto (attraverso il menù
+ laterale) il pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Rilevazione
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+il paziente deve aver eseguito il login
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Da qui il paziente può compiere due azioni: modificare una rilevazione o
+ aggiungerne una nuova.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\series bold
+Nuova Rilevazione
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Paziente
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ il paziente deve aver eseguito il login o aver premuto (attraverso il menù
+ laterale) il pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Rilevazione
+\begin_inset Quotes erd
+\end_inset
+
+, e premere il pulsante accanto alla scritta 
+\begin_inset Quotes eld
+\end_inset
+
+Aggiungi Rilevazione
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+il paziente esegue il login
+\end_layout
+
+\begin_layout Enumerate
+il paziente dopo aver premuto il pulsante in basso a destra si interfaccierà
+ alla schermata di creazione di una nuova rilevazione
+\end_layout
+
+\begin_layout Enumerate
+nel modulo di compilazione il paziente dovrà obligatoriamente inserire:
+ la data, i livelli di pressione (sia diastolica che sistolica che dovranno
+ essere valori numerici, se no il sistema indicherà di rosso il dato)
+\end_layout
+
+\begin_layout Enumerate
+successivamente il paziente potrà inserire nel modulo eventuali sintomi
+ avuti nell'ultimo periodo
+\end_layout
+
+\begin_layout Enumerate
+il paziente, in fondo al modulo, può selezionare, attraverso i choice box,
+ i farmaci che ha assunto (durante la giornata) scegliendo da un vasto elenco;
+ per ogni farmaco selezionato il sistema rivelerà due campi aggiuntivi da
+ compilare riguardanti la quantità e orario di assunzione
+\end_layout
+
+\begin_layout Enumerate
+infine, quando il paziente premerà il pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Salva
+\begin_inset Quotes erd
+\end_inset
+
+ in alto, il sistema salverà la rilevazione, la memorizzerà nel database
+ e caricherà la pagina delle rilevazioni per il paziente
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/nuova_rilevazione_sequence.jpg
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Il sistema sul modulo d'inserimento della rilevazione compie diverse verifoche
+ e controlli, mandando alert per ognuno:
+\end_layout
+
+\begin_layout Itemize
+se viene inserito un carattere alfanumerico negli spazi riservati alle pressioni
+ o/e alle quantità, il sistema evidenzierà di rosso lo spazio di inserimento
+ e, quando riceverà il segnale di salvataggio, manderà un alert di errore
+ (bloccando l'esecuzione e qualsiasi caricamento) avvertendo l'inserimento
+ di un elemento errato e attendendo la correzione del modulo;
+\end_layout
+
+\begin_layout Itemize
+se viene inserita una data successiva a quella odierna, alla recezione del
+ segnale di salvataggio, il sistema bloccherà l'esecuzione con un alert
+ attendeno l'inserimento corretto;
+\end_layout
+
+\begin_layout Itemize
+se il sistema rileva, alla recezione del segnale di salvataggio, delle pressioni
+ con valori gravi (diastolica >= 110 e sistolica >= 180) avverte immediatamente
+ il paziente di chiamare l'ambulanza per evitare qualsiasi spiacevole incidente
+ o malessere improvviso;
+\end_layout
+
+\begin_layout Itemize
+se il sistema rileva, alla recezione del segnale di salvataggio, che il
+ paziente ha inserito farmaci, quantità e/o specifiche diverse dalla terapia
+ attiva corrente, invia un alert di warning ( quindi non blocca inserimento
+ della rilevazione) avvertendo il paziente di controllare la terapia aggiornata.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\series bold
+Modifica Rilevazione
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Paziente
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ il paziente deve aver eseguito il login o aver premuto (attraverso il menù
+ laterale) il pulsante 
+\begin_inset Quotes eld
+\end_inset
+
+Rilevazione
+\begin_inset Quotes erd
+\end_inset
+
+, e aver selezionato dall'elenco una sola rilevazione
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+il paziente esegue il login
+\end_layout
+
+\begin_layout Enumerate
+il paziente, attraverso i riquadri grigi nell'elenco delle rilevazioni,
+ seleziona una rilevazione
+\end_layout
+
+\begin_layout Enumerate
+il sistema se rileva che il paziente ha selezionato una sola rilevazione
+ rende visibile un pulsante interattivo denominato 
+\begin_inset Quotes eld
+\end_inset
+
+Modifica
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+il paziente clicca sul pulsante modifica, caricando così il modulo di modifica,
+ che seguirà le stesse regole per l'inserimento di una nuova terapia, lasciando
+ la data originaria e impedendo qualsiasi modifica su di essa
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Visualizzazione della Terapia
+\end_layout
+
+\begin_layout Standard
+Il paziente, attraverso il menù laterale, e cliccando sulla voce 
+\begin_inset Quotes eld
+\end_inset
+
+Terapia
+\begin_inset Quotes erd
+\end_inset
+
+puó visualizzare la terapia prescritta dal proprio medico.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Paziente
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ il paziente esegue prima di tutto il login e il proprio medico deve avergli
+ assegnato almeno una terapia
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi: 
+\end_layout
+
+\begin_layout Enumerate
+il paziente esegue il login
+\end_layout
+
+\begin_layout Enumerate
+il paziente apre il menú laterale cliccando sul pulsante indicato con la
+ voce 
+\begin_inset Quotes eld
+\end_inset
+
+Menù
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+il paziente clicca sulla voce 
+\begin_inset Quotes eld
+\end_inset
+
+Terapia
+\begin_inset Quotes erd
+\end_inset
+
+, comparsa dal menù laterale
+\end_layout
+
+\begin_layout Enumerate
+infine il sistema carica una semplice pagina di visualizzazzione che mostra
+ la terapia con il nominativo del medico che l'ha prescritta e tutte le
+ specifiche utili
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Nella stessa schermata di in basso vi è un pulsante attraverso il quale
+ il paziente può notificare, al proprio medico di riferimento, una nuova
+ terapia che sta seguendo oltre a quella per l'ipertensione.
+ Il modulo per la compilazione di un terapia, per il paziente, presenta
+ dei semplici campi per la compilazione della data di inizio, per la data
+ di fine e uno spazio dove poter descrivere liberamente la terapia.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Boxed
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+
+\series bold
+Inserimento Terapia Supplementare
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Attori:
+\bar default
+ Paziente
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Precondizioni:
+\bar default
+ il paziente deve aver eseguito il login
+\end_layout
+
+\begin_layout Plain Layout
+
+\bar under
+Passi:
+\end_layout
+
+\begin_layout Enumerate
+il paziente raggiunge la pagina di visualizzazione della terapia
+\end_layout
+
+\begin_layout Enumerate
+il paziente clicca sul pulsante in basso nominato 
+\begin_inset Quotes eld
+\end_inset
+
+Notifica Terapia Supplementare
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+il sistema carica il modulo di compilazione, nel quale inserire le date
+ e le specifiche
+\end_layout
+
+\begin_layout Enumerate
+il paziente compila tutto il modulo e preme il pulsante nominato 
+\begin_inset Quotes eld
+\end_inset
+
+Salva
+\begin_inset Quotes erd
+\end_inset
+
+ in alto
+\end_layout
+
+\begin_layout Enumerate
+il sistema, dopo aver ricevuto il segnale di salva, aggiungerà nel database
+ la nuova terapia e la aggiungerà nella visione del medico, dove il quale
+ solimante visualizza la cronologia delle terapie
+\end_layout
+
+\begin_layout Enumerate
+infine il sistema ricarica la pagina di visualizzazzione della terapia
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/segnala_terapia_sequence.jpg
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Diagrammi di Attività
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Nota:
+\series default
+ i seguenti diagrammi catturano una singola attività di un utente rispetto
+ al sistema.
+ Non è stata rappresentata nel diagramma la possibilità di ripetere più
+ volte la stessa operazione, in sequenza, senza chiudere il software.
+ Questo per semplici ragioni di chiarezza e leggerezza; si considerano quindi
+ le singole attività d’interazione.
+\end_layout
+
+\begin_layout Subsubsection
+Diagramma di Attività del Paziente
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/attività_paziente.jpg
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Diagramma Attività del Medico
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/attività_medico.jpg
+	scale 18
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Pattern Architetturali Usati 
+\end_layout
+
+\begin_layout Subsection
+Architettura MVC 
+\end_layout
+
+\begin_layout Standard
+Il sistema è stato progettato utilizzando le tecniche di modellazione ad
+ oggetti.
+ Dal punto di vista architetturale, si è scelto di utilizzare il pattern
+ MVC per comodità e per suddividere in maniera ordinata i vari livelli,
+ sia logico che di sviluppo, del progetto.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Model
+\series default
+: sotto parte del sistema che riguarda i dati e le informazioni memorizzate.
+ Definisce la struttura dell’informazione gestita dal sistema.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+View
+\series default
+: sotto parte del sistema che visualizza i dati presenti nel modello e si
+ occupa dell'interazione tra sistema e utente.
+ Per la progettazione di questa parte si è utilizzato Scene Builder, messo
+ direttamente a disposizione da IntellijIdea.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Controller
+\series default
+: sotto parte del sistema che definisce la logica applicativa, ovvero il
+ comportamento del sistema a fronte di stimoli esterni, manipolando i dati
+ del modello.
+\end_layout
+
+\begin_layout Section
+Pattern di Progettazione Usati
+\end_layout
+
+\begin_layout Subsection
+Observer
+\end_layout
+
+\begin_layout Standard
+Tale pattern gestisce una dipendenza uno-a-molti tale che quando un oggetto
+ (Subject) cambia il suo stato, tutti gli altri oggetti (Observers) che
+ ne dipendono vengono notificati automaticamente e aggiornati.
+ Un esempio dell'uso di questo pattern nel software è nel richiamo della
+ table view che permette di visualizzare le rilevazioni (per il paziente)
+ o le terapie (per il medico), dato che dopo la modifica della terapia (o
+ rilevazione) la tabella visualizza il record aggiornato.
+\end_layout
+
+\begin_layout Subsection
+Data Access Object
+\end_layout
+
+\begin_layout Standard
+Questo permette di accedere a informazioni esterne al sistema (ad esempio
+ da un database) e renderle disponibili alle classi java.
+ Nella programmazione delle Dao sono state richiamate le informazioni del
+ database dalle DaoImpl permettendo così, alle classi Dao, di prendere e
+ passare tali informazioni.
+\end_layout
+
+\begin_layout Subsection
+Iterator
+\end_layout
+
+\begin_layout Standard
+Utilizzato per scorrere sequenzialmente gli elementi di una collezione senza
+ dover conoscere la sua rappresentazione sottostante.
+ Infatti, ogni volta che nel sistema vengono visualizzati l’elenco delle
+ terapie o delle rilevazioni il pattern Iterator viene impiegato per attraversar
+e la lista presente nel database, senza richiedere una conoscenza diretta
+ della sua lunghezza effettiva.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Sequence Diagramm
+\end_layout
+
+\begin_layout Standard
+Seguono i sequence diagramm dei vari Use Cases e il Class Diagramm finale
+ per la rappresentazione delle classi con i loro ollegamenti e dipendenze.
+\end_layout
+
+\begin_layout Subsection
+Sequence Diagramm Login
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/login_sequenza.jpg
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Sequence Diagramm di Controllo dei Pazienti
+\end_layout
+
+\begin_layout Standard
+In questo paragrafo vengono rappresentati i sequence diagramm delle classi
+ che controllano le rilevazioni dei pazienti per monitorare eventuali valori
+ anomali o non coerenti con la terapia assegnatoli.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Controllo che le ultime 3 rilevazioni (effettuate nei tre giorni precedenti)
+ sia coerenti con la terapia
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/checkAndamentoTerapie_sequenza.jpg
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/check3day_sequenza.jpg
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Controllo dei valori delle pressioni nelle ultime 3 rilevazioni
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/checkAndamentoPressioni_sequenza.jpg
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/check3press_sequenza.jpg
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Sequence Diagramm Inserimento Rilevazione
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/inserimento_rilevazione_sequenza.jpg
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Salvataggio di una Nuova Terapia (Compilata dal Medico)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/nuova_terapia_sequenza.jpg
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Segnalazione di una Terapia Supplementare (Compilata dal Paziente)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/segnala_terapia_supp_sequenza.jpg
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Class Diagramm
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename UML/class_diagramm.png
+	scale 17
+	scaleBeforeRotation
+	rotateAngle 90
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Attività di Test e Validazione
+\end_layout
+
+\begin_layout Standard
+Per verificare la solidità del software prodotto si sono svolte le seguenti
+ attività:
+\end_layout
+
+\begin_layout Enumerate
+Revisione del documento e delle specifiche richieste, e successivo confronto
+ con i diagrammi prodotti.
+\end_layout
+
+\begin_layout Enumerate
+Verifica di coerenza tra i diagrammi e il codice prodotto.
+\end_layout
+
+\begin_layout Enumerate
+Ispezione continua del codice scritto nel sistema.
+\end_layout
+
+\begin_layout Enumerate
+Test degli sviluppatori sul software.
+\end_layout
+
+\begin_layout Enumerate
+Test utente generico sul software.
+\end_layout
+
+\begin_layout Subsection
+Ispezione Codice
+\end_layout
+
+\begin_layout Standard
+Durante la scrittura dell’intero codice del programma (come già anticipato
+ in precedenza) abbiamo utilizzato il software che forniva direttamente
+ IntellijIdea chiamata “Code With Me”.
+ Tale implementazione ci ha permesso di programmare gran parte del codice
+ in simultanea così da controllare a vicenda ciò che scrivevamo, quindi
+ evitare qualsiasi errore di battitura, incomprensione e svolgere test nell’imme
+diato, anche in videochiamata attraverso zoom.
+ Successivamente abbiamo confrontato le specifiche sviluppate con i diagrammi
+ UML prodotti, per verificare la correttezza degli use cases, activity diagrams
+ e diagrammi delle classi.
+ Infine, a progetto completato si è data un’ispezione generale del codice
+ scritto per trovare eventuali infrazioni, errori, bug del sistema o tecniche
+ di ottimizzazione.
+\end_layout
+
+\begin_layout Subsection
+Test degli Sviluppatori
+\end_layout
+
+\begin_layout Standard
+In questa fase lo sviluppatore ha immesso nel sistema degli input (sia corretti
+ che non) per vedere se la reazione del sistema fosse quella attesa.
+ Alcuni dei test svolti sono: 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Verifica del corretto funzionamento d’accesso e di login:
+\series default
+ alla recezione di credenziali inesistenti o errate il sistema le respinge;
+ invece, quando riceve le giuste credenziali identifica chi sta eseguendo
+ l’accesso (medico o paziente) e mostra ad ognuno la propria interfaccia.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Verifica del giusto accesso con mancanza di dati:
+\series default
+ si è verificato il corretto funzionamento di accesso al proprio spazio
+ nonostante ci sia possibilità che manchino dei dati importanti che andrebbero
+ caricati.
+ Ad esempio, durante l’accesso del paziente il sistema all’inizio mostra
+ un elenco delle sue relazioni che, se non sono presenti, deve essere vuota
+ e non dare errori.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Medico e paziente a database vuoto:
+\series default
+ ad ogni pulsante o comando che comunica col database e si è testato per
+ controllare il suo funzionamento nonostante non ci fossero campi memorizzati
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Inserimento di una rilevazione e terapia:
+\series default
+ abbiamo verificato il giusto inserimento e la successiva giusta visualizzazione
+ delle rilevazioni e delle terapie assegnate ad ogni paziente, queste sono
+ visualizzabili solo dal paziente interessato.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Verifica degli avvisi e alert:
+\series default
+ all’inserimento di ogni dato nelle rilevazioni e nelle terapie il sistema
+ controlla e avverte nel caso ci siano dati ambigui e/o errati.
+ Inoltre, il sistema mostra degli avvisi d’emergenza ai medici segnalando
+ i pazienti da controllare (e viene avvertito il meno possibile per non
+ riempirlo di messaggi di spam o fastidiosi).
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Inserimento di rilevazioni o terapie già presenti nel database:
+\series default
+ il sistema è stato sviluppato in modo tale che non permettesse di far inserire
+ al medico una nuova terapia se ce n’è già una attiva.
+ Inoltre, anche al paziente, non è permesso inserire più rilevazioni con
+ la stessa data; nel caso in cui avesse aggiornamenti da aggiungere ad una
+ rilevazione (della data odierna o passata) avrà sempre la possibilità di
+ modificare quelle che ha già inserito.
+ 
+\end_layout
+
+\begin_layout Subsection
+Test Utente Generico
+\end_layout
+
+\begin_layout Standard
+Come ultimo passo il software è stato sottoposto ad un test da parte di
+ alcuni utenti con limitata dimestichezza informatica, i quali si sono immedesim
+ati nel ruolo di pazienti o medici per l’ipertensione.
+ Questi individue non sono stati guidati in nessun modo, ma si è lasciata
+ totale libertà di interfacciarsi col sistema fornendo solo una breve spiegazion
+e delle funzionalità e delle varie reazioni.
+ Le domande, i dubbi e alcune critiche dell’utente sono servite al fine
+ di migliorare e implementare funzionalità supplementari nel software, da
+ renderlo così comprensibile a qualsiasi tipo di utente (esperto o meno
+ esperto).
+\end_layout
+
+\end_body
+\end_document
