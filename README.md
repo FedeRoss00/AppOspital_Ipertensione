@@ -102,7 +102,7 @@ private static final String PASSWORD = "tua_password";
 ### Avvio del progetto
 1. Clona il repository:
 ```bash
-git clone https://github.com/FedericoRos2/Progetto_Ingegneria_dei_Software_2023.git
+git clone https://github.com/FedeRoss00/AppOspital_Ipertensione.git
 ```
 2. Apri il progetto in IntelliJ IDEA
 3. Configura il database come descritto sopra
