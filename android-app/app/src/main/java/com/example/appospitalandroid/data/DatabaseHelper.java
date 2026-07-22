@@ -39,7 +39,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         File parent = dbFile.getParentFile();
         if (parent != null && !parent.exists() && !parent.mkdirs()) {
-            throw new RuntimeException("Cannot create database directory: " + parent.getAbsolutePath());
+            throw new RuntimeException(
+                    "Cannot create database directory: " + parent.getAbsolutePath()
+                            + ". Check app storage permissions and free disk space."
+            );
         }
 
         try (InputStream inputStream = context.getAssets().open(DATABASE_NAME);

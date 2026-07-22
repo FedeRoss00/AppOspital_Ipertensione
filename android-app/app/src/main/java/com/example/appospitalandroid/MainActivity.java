@@ -32,19 +32,21 @@ public class MainActivity extends AppCompatActivity {
             String password = passwordField.getText().toString();
 
             if (email.isEmpty() || password.isEmpty()) {
-                resultLabel.setText("Inserisci email e password");
+                resultLabel.setText(getString(R.string.login_missing_credentials));
                 return;
             }
 
             User user = userRepository.authenticate(email, password);
             if (user == null) {
-                resultLabel.setText("Login fallito");
+                resultLabel.setText(getString(R.string.login_failed));
                 return;
             }
 
-            String role = (user.getType() == USER_TYPE_PATIENT) ? "Paziente" : "Medico";
-            resultLabel.setText("Login OK - ruolo: " + role);
-            Toast.makeText(this, "Accesso effettuato", Toast.LENGTH_SHORT).show();
+            String role = (user.getType() == USER_TYPE_PATIENT)
+                    ? getString(R.string.role_patient)
+                    : getString(R.string.role_doctor);
+            resultLabel.setText(getString(R.string.login_success_role, role));
+            Toast.makeText(this, getString(R.string.login_success_toast), Toast.LENGTH_SHORT).show();
         });
     }
 }

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">AppOspital Android</string>
+    <string name="login_missing_credentials">Inserisci email e password</string>
+    <string name="login_failed">Login fallito</string>
+    <string name="role_patient">Paziente</string>
+    <string name="role_doctor">Medico</string>
+    <string name="login_success_role">Login OK - ruolo: %1$s</string>
+    <string name="login_success_toast">Accesso effettuato</string>
 </resources>

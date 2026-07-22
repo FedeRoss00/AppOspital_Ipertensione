@@ -14,7 +14,15 @@ public class UserRepository {
 
     public User findByEmail(String email) {
         SQLiteDatabase db = databaseHelper.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT email, type FROM users WHERE email = ?", new String[]{email});
+        Cursor cursor = db.query(
+                "users",
+                new String[]{"email", "type"},
+                "email = ?",
+                new String[]{email},
+                null,
+                null,
+                null
+        );
         try {
             if (!cursor.moveToFirst()) {
                 return null;
@@ -30,9 +38,14 @@ public class UserRepository {
 
     public User authenticate(String email, String password) {
         SQLiteDatabase db = databaseHelper.getReadableDatabase();
-        Cursor cursor = db.rawQuery(
-                "SELECT email, type FROM users WHERE email = ? AND password = ?",
-                new String[]{email, password}
+        Cursor cursor = db.query(
+                "users",
+                new String[]{"email", "type"},
+                "email = ? AND password = ?",
+                new String[]{email, password},
+                null,
+                null,
+                null
         );
         try {
             if (!cursor.moveToFirst()) {
