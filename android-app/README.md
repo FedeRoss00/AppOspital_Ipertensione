@@ -7,8 +7,7 @@ Questa cartella contiene una versione Android eseguibile di base dell'app:
 
 ## Aprire e avviare
 1. Apri Android Studio.
-2. Seleziona la cartella assoluta:
-   `/home/runner/work/AppOspital_Ipertensione/AppOspital_Ipertensione/android-app`
+2. Seleziona la cartella `android-app` dentro il tuo clone locale del repository.
 3. Lascia che Gradle sincronizzi.
 4. Avvia su emulatore/dispositivo Android (minSdk 26).
 

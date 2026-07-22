@@ -33,13 +33,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     private void ensureDatabaseCopied() {
         File dbFile = context.getDatabasePath(DATABASE_NAME);
-        if (dbFile.exists()) {
+        if (dbFile.exists() && isDatabaseValid(dbFile)) {
             return;
         }
 
         File parent = dbFile.getParentFile();
-        if (parent != null && !parent.exists()) {
-            parent.mkdirs();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            throw new RuntimeException("Cannot create database directory: " + parent.getAbsolutePath());
         }
 
         try (InputStream inputStream = context.getAssets().open(DATABASE_NAME);
@@ -53,6 +53,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             outputStream.flush();
         } catch (IOException e) {
             throw new RuntimeException("Cannot copy preloaded database", e);
+        }
+    }
+
+    private boolean isDatabaseValid(File dbFile) {
+        try (SQLiteDatabase db = SQLiteDatabase.openDatabase(dbFile.getPath(), null, SQLiteDatabase.OPEN_READONLY)) {
+            return db.isDatabaseIntegrityOk();
+        } catch (Exception e) {
+            return false;
         }
     }
 }

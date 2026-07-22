@@ -13,6 +13,7 @@ import com.example.appospitalandroid.data.UserRepository;
 import com.example.appospitalandroid.model.User;
 
 public class MainActivity extends AppCompatActivity {
+    private static final int USER_TYPE_PATIENT = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,13 +36,13 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            if (!userRepository.checkLogin(email, password)) {
+            User user = userRepository.authenticate(email, password);
+            if (user == null) {
                 resultLabel.setText("Login fallito");
                 return;
             }
 
-            User user = userRepository.findByEmail(email);
-            String role = (user != null && user.getType() == 1) ? "Paziente" : "Medico";
+            String role = (user.getType() == USER_TYPE_PATIENT) ? "Paziente" : "Medico";
             resultLabel.setText("Login OK - ruolo: " + role);
             Toast.makeText(this, "Accesso effettuato", Toast.LENGTH_SHORT).show();
         });

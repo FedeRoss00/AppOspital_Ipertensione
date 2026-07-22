@@ -14,23 +14,36 @@ public class UserRepository {
 
     public User findByEmail(String email) {
         SQLiteDatabase db = databaseHelper.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT email, password, type FROM users WHERE email = ?", new String[]{email});
+        Cursor cursor = db.rawQuery("SELECT email, type FROM users WHERE email = ?", new String[]{email});
         try {
             if (!cursor.moveToFirst()) {
                 return null;
             }
             return new User(
                     cursor.getString(0),
-                    cursor.getString(1),
-                    cursor.getInt(2)
+                    cursor.getInt(1)
             );
         } finally {
             cursor.close();
         }
     }
 
-    public boolean checkLogin(String email, String password) {
-        User user = findByEmail(email);
-        return user != null && user.getPassword().equals(password);
+    public User authenticate(String email, String password) {
+        SQLiteDatabase db = databaseHelper.getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT email, type FROM users WHERE email = ? AND password = ?",
+                new String[]{email, password}
+        );
+        try {
+            if (!cursor.moveToFirst()) {
+                return null;
+            }
+            return new User(
+                    cursor.getString(0),
+                    cursor.getInt(1)
+            );
+        } finally {
+            cursor.close();
+        }
     }
 }
