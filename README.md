@@ -1,4 +1,4 @@
-# 🩺 HyperCare — Sistema di Telemedicina per Pazienti Ipertesi
+# 🩺 Sistema di Telemedicina per Pazienti Ipertesi
 
 > Progetto universitario sviluppato per l'esame di **Ingegneria del Software** — Università degli Studi di Verona (2023)  
 > Autori: **Federico Rossato** (VR443698), **Riccardo Tosi** (VR443714)
