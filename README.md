@@ -7,7 +7,7 @@
 
 ## 📋 Descrizione
 
-HyperCare è un sistema software desktop di **telemedicina** progettato per supportare la gestione clinica di pazienti affetti da ipertensione arteriosa. Il sistema consente la comunicazione strutturata tra medici specialisti e pazienti, facilitando il monitoraggio delle terapie, la registrazione delle rilevazioni pressorie e la segnalazione automatica di situazioni critiche.
+Sistema software desktop di **telemedicina** progettato per supportare la gestione clinica di pazienti affetti da ipertensione arteriosa. Il sistema consente la comunicazione strutturata tra medici specialisti e pazienti, facilitando il monitoraggio delle terapie, la registrazione delle rilevazioni pressorie e la segnalazione automatica di situazioni critiche.
 
 Il progetto nasce dalla consapevolezza che l'ipertensione arteriosa è la **principale causa di morte e disabilità a livello globale**, e che la tecnologia digitale può migliorare concretamente la qualità delle cure e l'aderenza al trattamento farmacologico.
 
