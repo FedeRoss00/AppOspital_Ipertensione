@@ -1,7 +1,7 @@
 # 🩺 Sistema di Telemedicina per Pazienti Ipertesi
 
 > Progetto universitario sviluppato per l'esame di **Ingegneria del Software** — Università degli Studi di Verona (2023)  
-> Autori: **Federico Rossato** (VR443698), **Riccardo Tosi** (VR443714)
+> Autori: **Federico Rossato**, **Riccardo Tosi**
 
 ---
 
@@ -9,7 +9,7 @@
 
 Sistema software desktop di **telemedicina** progettato per supportare la gestione clinica di pazienti affetti da ipertensione arteriosa. Il sistema consente la comunicazione strutturata tra medici specialisti e pazienti, facilitando il monitoraggio delle terapie, la registrazione delle rilevazioni pressorie e la segnalazione automatica di situazioni critiche.
 
-Il progetto nasce dalla consapevolezza che l'ipertensione arteriosa è la **principale causa di morte e disabilità a livello globale**, e che la tecnologia digitale può migliorare concretamente la qualità delle cure e l'aderenza al trattamento farmacologico.
+Il progetto nasce dalla consapevolezza che l'ipertensione arteriosa è **tra i principali fattori di rischio cardiovascolare a livello globale**, e che la tecnologia digitale può migliorare concretamente la qualità delle cure e l'aderenza al trattamento farmacologico.
 
 ---
 
@@ -144,10 +144,16 @@ La documentazione completa è disponibile nella relazione tecnica allegata al re
 
 ## 👥 Autori
 
-| Nome | Matricola |
-|---|---|
-| Federico Rossato | VR443698 |
-| Riccardo Tosi | VR443714 |
+| Nome |
+|---|
+| Federico Rossato |
+| Riccardo Tosi |
+
+---
+
+## ⚠️ Nota
+
+Progetto universitario a scopo didattico: non è un dispositivo medico e non va utilizzato con dati sanitari reali.
 
 ---
 
